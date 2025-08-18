@@ -89,7 +89,7 @@ box-shadow:0 4px 6px -1px rgba(0 0 0 0.1);
     min-height: 120px;
     padding:16px 20px;
     border-radius: 15px;
-     background: #d0e6ff;
+     background-color: #d0e6ff;
      transition: all 0.3 ease;
      color:#1f1f1f;
 
@@ -105,6 +105,7 @@ box-shadow:0 4px 6px -1px rgba(0 0 0 0.1);
     bottom:15px;
     height:35px;
     width:35px;
+    margin-left: auto;
     background-color:#5C8DC5;
     color:white;
     border: none;
@@ -175,6 +176,93 @@ background-color: #305c8c;
     margin-top:30px;
     grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
 }
-.result-img{
+.gallery-grid .result-img{
     width:180px;
+    width:100%;
+    height:100%;
+    object-fit: cover;
+}
+.gallery-grid .image-card{
+  position: relative; 
+  display: flex; 
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+     background: #d0e6ff;
+     aspect-ratio: 1;
+     border-radius: 16px;
+     transition: all 0.3 ease;
+}
+.gallery-grid .image-card:not(.loading):hover{
+    transform: translateY(-5px);
+    box-shadow: 0px 10px 15px -3px rgba(0,0,0,0.1);
+}
+.gallery-grid .image-card .image-overlay{
+    position: absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    opacity: 0;
+    pointer-events: none;
+    background:linear-gradient(transparent, rgba(0,0,0,0.8));
+    padding:20px;
+    display:flex;
+    justify-content: flex-end;
+    transition: all 0.3 ease;
+
+
+}
+.gallery-grid .image-card:hover .image-overlay{
+opacity: 1;
+pointer-events: auto;
+}
+.gallery-grid .image-card .img-download-btn{
+    height:45px;
+    width:45px;
+    color:white;
+    backdrop-filter:blur(5px);
+    border-radius: 50%;
+    border:none;
+    cursor: pointer;
+    background:rgba(255,255,255,0.25);
+    transition: all 0.4 ease;
+}
+.gallery-grid .image-card .img-download-btn:hover{
+    transform:scale(1.05);
+    background:rgba(255,255,255,0.4);
+}
+.gallery-grid .image-card.loading :is(.result-img, .image-overlay){
+    display:none;
+}
+.gallery-grid .image-card.loading .spinner{
+    width:35px;
+    height:35px;
+    border-radius: 50%;
+    border: 4px solid #a0c4f6;
+    border-top-color:#305c8c ;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin{
+    to{
+        transform: rotate(360deg);
+    }
+}
+.gallery-grid .image-card .status-container{
+    padding:15px;
+    display:none;
+    gap:13px;
+    flex-direction: column;
+    align-items: center;
+
+}
+.gallery-grid .image-card.loading .status-containe{
+    display:none;
+}
+
+.gallery-grid .image-card.loadingn .status-text{
+    color: #305c8c;
+    font-size: 0.85rem;
+    text-align: center;
+    ;
 }
