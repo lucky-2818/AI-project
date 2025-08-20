@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body class="dark">
     <div class="container">
         <header class="header">
             <div class="logo-wrap">
@@ -34,31 +34,31 @@
                 </div>
                 <div class="prompt-action">
                     <div class="select-wrapper">
-                        <select class="custom-select" required>
+                        <select class="custom-select" id="model-select" required>
                             <option value="">select-model</option>
-                            <option value="">flux 1-dev</option>
-                            <option value="">flux 1-schnell</option>
-                            <option value="">flux diffusion xl</option>
-                            <option value="">stable diffusion v1.5</option>
-                            <option value="">openjounery</option>
+                            <option value="flux-1-dev">flux 1-dev</option>
+                            <option value="flux-1-schnell">flux 1-schnell</option>
+                            <option value="flux-diffusion-xl">flux diffusion xl</option>
+                            <option value="stable-diffusion-v1.5">stable diffusion v1.5</option>
+                            <option value="openjourney">openjounery</option>
 
 
                         </select>
                     </div>
                     <div class="select-wrapper">
-                        <select class="custom-select" required>
+                        <select class="custom-select" id="count-select" required>
                             <option value="" selected disabled>image count</option>
-                            <option value="1">image</option>
-                            <option value="2">image</option>
-                            <option value="3">image</option>
-                            <option value="4">image</option>
+                            <option value="1">1 image</option>
+                            <option value="2">2 image</option>
+                            <option value="3">3 image</option>
+                            <option value="4">4 image</option>
 
 
 
                         </select>
                     </div>
                     <div class="select-wrapper">
-                        <select class="custom-select" required>
+                        <select class="custom-select" id="ratio-select" required>
                             <option value="" selected disabled>aspect ratio</option>
                             <option value="1/1">square(1:1)</option>
                             <option value="16/9">landscape (16:9)</option>
@@ -77,9 +77,10 @@
                     </div>
                 </div>
                 <div class="gallery-grid">
-                    <div class="image-card loading">
+                   <!-- <div class="image-card loading">
                         <div class="status-container">
                             <div class="spinner">  </div>
+                            <i class="fa-solid fa-circle-exclamation"></i>
                             <p class="status-text">
                                 generating...
                             </p>
@@ -122,7 +123,7 @@
                             </button>
                         </div>
 
-                    </div>
+                    </div>-->
 
                 </div>
             </form>
